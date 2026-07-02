@@ -1,0 +1,17 @@
+# Secrets
+.env
+config.yaml
+
+# Data — never commit real recordings, transcripts, or generated knowledge
+data/
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+*.log

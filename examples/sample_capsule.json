@@ -1,0 +1,9 @@
+{
+  "category": "invoices-and-billing",
+  "confidence": 0.94,
+  "proposed_new_category": null,
+  "capsule": "A partner shop asked about an unexplained 'cartridge deposit' line item (45 EUR) on their first invoice. The office explained it is a one-time refundable deposit per cartridge in standing stock, charged only on the first invoice unless stock is increased later. The caller also confirmed the reorder procedure (text shop code / scan QR at two full cartridges remaining).",
+  "in_handbook": "partially",
+  "gap": "The handbook mentions the deposit exists but does not state the amount (45 EUR per cartridge), that it appears only on the first invoice, or that stock increases trigger a proportional top-up charge. Callers repeatedly ask how to book the deposit line in their accounting.",
+  "file": "may/2026-05-12_10-14-03_demo.txt"
+}

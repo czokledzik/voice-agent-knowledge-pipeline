@@ -1,0 +1,17 @@
+# Call 2026-05-12 10:14:03
+# Caller: CALLER_a1b2c3  |  Office: [OFFICE]
+# File: 2026-05-12_10-14-03_[NUM]_[NUM]_demo.mp3
+
+[00:00:00] Good morning, [COMPANY] customer service.
+[00:00:03] Hi, I'm calling from the [COMPANY] shop in [LOCATION], on [ADDRESS].
+[00:00:08] We got your invoice yesterday and there's a line item I don't understand.
+[00:00:13] It says "cartridge deposit" with an amount of 45 euros. What is that?
+[00:00:19] That's the one-time refundable deposit for the filter cartridges we keep at your shop.
+[00:00:25] It's charged once per cartridge in your standing stock, and refunded when we collect them back.
+[00:00:31] Ah, I see. And will it appear on every invoice?
+[00:00:35] No, only on the first one — unless you increase your stock later, then the difference is charged.
+[00:00:42] OK. And one more thing — how do we order a swap when we run low?
+[00:00:47] When you're down to two full cartridges, just text your shop code to the order line,
+[00:00:52] or scan the QR code on your laminated card. The driver comes on the next route.
+[00:00:58] Great, that's all I needed. Thank you!
+[00:01:01] Thank you, have a nice day!

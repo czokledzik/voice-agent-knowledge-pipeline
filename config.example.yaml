@@ -1,0 +1,37 @@
+# Copy to config.yaml and adjust. config.yaml is gitignored.
+
+company:
+  # Injected into every prompt as {company_name}
+  name: "Acme Appliance Care"
+  # One-paragraph business context injected as {domain_description}.
+  # The better this is, the better the taxonomy and extraction.
+  domain_description: >
+    Acme Appliance Care runs a network of partner shops that service and
+    exchange water-filter cartridges for household appliances. Customers call
+    the office about orders, deliveries, invoices, complaints and onboarding.
+
+# Language of the recordings / desired output language (ISO code + name).
+language:
+  code: "en"          # used by Whisper
+  name: "English"     # used inside prompts ("respond in {language_name}")
+
+models:
+  llm: "gpt-5.5"                     # any OpenAI chat model
+  whisper: "mlx-community/whisper-medium-mlx"
+  ner: "bardsai/eu-pii-anonimization-multilang-v2-preview"
+
+batch:
+  # OpenAI Batch API enqueued-token limit for your org/model tier.
+  # The pipeline slices work into sequential sub-batches under this cap.
+  enqueued_token_cap: 1100000
+  max_completion_tokens: 2000
+
+paths:
+  audio_dir: "data/recordings"          # input .mp3 files (subfolders allowed)
+  transcripts_dir: "data/transcripts"   # full transcripts (stay local!)
+  anonymized_dir: "data/anonymized"     # PII-stripped transcripts (LLM input)
+  handbook: "data/handbook.txt"         # company handbook / SOP as plain text
+  output_dir: "output"                  # all generated knowledge artifacts
+
+taxonomy:
+  sample_size: 40      # how many transcripts to sample for category discovery

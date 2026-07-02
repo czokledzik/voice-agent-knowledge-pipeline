@@ -1,0 +1,14 @@
+# LLM pipeline
+openai>=1.50
+tiktoken
+pyyaml
+
+# Transcription (Apple Silicon; swap for openai-whisper / faster-whisper on other platforms)
+mlx-whisper
+
+# PII anonymization (NER model)
+transformers
+torch
+
+# Handbook ingestion (PDF -> text)
+pypdf
