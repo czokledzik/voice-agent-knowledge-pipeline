@@ -123,12 +123,15 @@ def load_existing() -> list[dict]:
 def finish(stuck_batch_id: str):
     """Recovery: collect a cancelled batch's completed results, then process
     whatever is still missing with synchronous calls."""
+    state = client.batches.retrieve(stuck_batch_id)
+    if state.status in ("validating", "in_progress", "finalizing", "cancelling"):
+        raise SystemExit(f"batch is still {state.status}: wait or cancel it first, or you pay twice")
+
     system = build_system_prompt()
     request_map = json.loads(MAP_FILE.read_text(encoding="utf-8"))
     rows = load_existing()
     done = {r["file"] for r in rows}
 
-    state = client.batches.retrieve(stuck_batch_id)
     if state.output_file_id:
         for line in client.files.content(state.output_file_id).text.splitlines():
             result = parse_result_line(line, request_map)

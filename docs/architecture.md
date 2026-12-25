@@ -46,9 +46,9 @@ flowchart TD
 ## Key design decisions
 
 **PII is stripped before any LLM call.** Deterministic regexes handle
-structured PII (phones, e-mails, national IDs, IBANs) with near-perfect
-recall; a multilingual NER model catches names, organizations and addresses.
-Caller numbers become stable one-way hashes so repeat callers stay linkable.
+structured PII (phones, e-mails, national IDs, IBANs); a multilingual NER model catches names, organizations and addresses.
+Caller numbers become keyed hashes, so repeat callers stay linkable. File names
+are replaced, because they are sent to the LLM too.
 Raw recordings and full transcripts never leave the local machine.
 
 **NER runs on merged conversation text, not per line.** Speech-to-text splits
@@ -72,9 +72,8 @@ slices work into sequential sub-batches under the cap; results stream to disk
 incrementally, so any interruption is resumable. A `--finish <batch_id>` mode
 recovers a wedged batch and completes the remainder synchronously.
 
-**Every stage is resumable.** Each stage skips work whose output already
-exists — quota errors, network failures or manual interruption never lose
-progress.
+**The long stages are resumable.** Stages 0a, 0b, 2, 5 and 6 skip work whose
+output already exists. Stages 1, 3 and 4 are short and start over.
 
 ## Voice-agent architecture (deployment target)
 

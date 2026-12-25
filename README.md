@@ -73,16 +73,17 @@ The single most important property of a customer-facing agent is *not making thi
 2. **Knowledge-only KB.** Stage 6 strips agent-behavior instructions out of the knowledge base — a retrieved chunk is always an *answer*, never a stage direction. Behavior lives in the system prompt ([prompts/voice_agent_system_prompt.md](prompts/voice_agent_system_prompt.md)).
 3. **Explicit refusal channel.** The system prompt makes "I don't know, let me route you to the office" a first-class answer, cheaper than any wrong one.
 
-## Privacy: PII never reaches the LLM
+## Privacy: PII is stripped before the LLM
 
 ```
 recordings ──► transcripts ──► ANONYMIZATION ──► anonymized transcripts ──► LLM
    local          local        regex + NER              only this leaves the machine
 ```
 
-- **Deterministic regexes** for structured PII — phone numbers, e-mails, national IDs, IBANs (near-100% recall on fixed formats).
+- **Deterministic regexes** for structured PII — phone numbers, e-mails, national IDs, IBANs. Numbers are found in any grouping, also across two lines. Numbers and e-mails spoken as words are not covered.
 - **Multilingual NER model** for names, organizations, addresses, locations.
-- **Stable caller hashes** — repeat callers stay linkable without exposing numbers.
+- **Stable keyed caller hashes** — repeat callers stay linkable without exposing numbers. The key stays in `data/.anon_key`.
+- **New file names** — names are sent to the LLM too, so they are replaced. `data/anon_names.json` maps them back and stays local.
 - NER runs on merged conversation text (not line fragments) — entities split across speech segments would otherwise be missed.
 
 ## Quick start
@@ -109,7 +110,7 @@ python src/stage6_clean_kb.py      # 6: clean RAG-ready KB → output/kb/
 
 Upload `output/kb/*.md` to your voice-agent platform as the knowledge base and use [prompts/voice_agent_system_prompt.md](prompts/voice_agent_system_prompt.md) as the system prompt.
 
-**Every stage is resumable** — re-running skips completed work. If a batch job wedges on a straggler: `python src/stage2_extract.py --finish <batch_id>`.
+**The long stages (0a, 0b, 2, 5, 6) are resumable** — re-running skips completed work. Stages 1, 3 and 4 start over and overwrite their output. If a batch job wedges on a straggler, cancel it and run: `python src/stage2_extract.py --finish <batch_id>`.
 
 ## Adapting to your company
 
@@ -142,6 +143,10 @@ Python · OpenAI API (chat + **Batch API**, −50% cost) · Whisper (local, MLX)
 - NER recall on organization names is imperfect when speech-to-text mangles them — structured PII (phones, IDs) is caught deterministically, but an unusual shop name may slip through. Review before publishing anonymized data externally.
 - The taxonomy (stage 1) is a human review checkpoint by design — 5 minutes of review there saves hours downstream.
 - Knowledge extracted only from calls is *drafted*, not *trusted* — the `needs verification` workflow exists precisely so a human confirms it before the agent states it as fact.
+
+## Tests
+
+`python -m unittest discover tests` — covers the anonymizer, with no model download.
 
 ## License
 
